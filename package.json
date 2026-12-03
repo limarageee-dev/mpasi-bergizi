@@ -3,6 +3,9 @@
   "type": "module",
   "version": "1.0.0",
   "description": "Website Blog & MPASI Bergizi - Solusi Menu Praktis & Nutrisi Terbaik untuk Ibu Rumah Tangga",
+  "engines": {
+    "node": "20.x"
+  },
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
