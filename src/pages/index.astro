@@ -8,6 +8,8 @@ import { getLatestPosts } from '../lib/notion';
 // Ambil 3 postingan terbaru dari Notion API
 const latestPosts = await getLatestPosts(3);
 
+Astro.response.headers.set('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
+
 const metaDescription =
   'Resep MPASI bergizi dan kumpulan menu praktis untuk ibu rumah tangga. Panduan nutrisi 4 bintang cegah GTM agar tumbuh kembang si kecil optimal dan lahap!';
 ---

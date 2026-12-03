@@ -4,25 +4,19 @@ import Layout from '../../layouts/Layout.astro';
 import NotionBlocks from '../../components/NotionBlocks.astro';
 import BlogCard from '../../components/BlogCard.astro';
 import {
-  getAllPosts,
+  getPostBySlug,
   getPostBlocks,
   getRelatedPosts,
-  type BlogPost,
 } from '../../lib/notion';
 
-export async function getStaticPaths() {
-  const posts = await getAllPosts();
-  return posts.map((post) => ({
-    params: { slug: post.slug },
-    props: { post },
-  }));
+const { slug } = Astro.params;
+const post = slug ? await getPostBySlug(slug) : undefined;
+
+if (!post) {
+  return Astro.redirect('/blog');
 }
 
-export interface Props {
-  post: BlogPost;
-}
-
-const { post } = Astro.props;
+Astro.response.headers.set('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
 
 // Fetch Notion blocks content for this post
 const blocks = await getPostBlocks(post.id);

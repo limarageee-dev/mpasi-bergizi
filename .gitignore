@@ -1,6 +1,7 @@
 # Build outputs
 dist/
 .astro/
+.vercel/
 
 # Node modules
 node_modules/
