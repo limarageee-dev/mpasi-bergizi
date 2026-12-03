@@ -4,12 +4,12 @@
   "version": "1.0.0",
   "description": "Website Blog & MPASI Bergizi - Solusi Menu Praktis & Nutrisi Terbaik untuk Ibu Rumah Tangga",
   "engines": {
-    "node": "20.x"
+    "node": "22.x"
   },
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/fix-vercel-runtime.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "deploy": "node scripts/deploy.mjs"
